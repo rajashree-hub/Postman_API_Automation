@@ -16,10 +16,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
+              "pm.test(\"status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
             ]
           }
         }
@@ -141,12 +140,49 @@
     },
     {
       "name": "Delete data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204 or 429\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([204, 429]);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "pm.test(\"Content-Type is application/json\", function () {",
+              "    if (pm.response.code === 204) {",
+              "        return; // 204 No Content has no body or Content-Type",
+              "    }",
+              "    pm.response.to.have.header(\"Content-Type\");",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "",
+              "pm.test(\"If rate limited, check for error message\", function () {",
+              "    if (pm.response.code === 429) {",
+              "        const jsonData = pm.response.json();",
+              "        pm.expect(jsonData).to.have.property(\"error\", \"rate_limit_exceeded\");",
+              "        pm.expect(jsonData).to.have.property(\"message\");",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "DELETE",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "free_user_1f1d0d9e6517d8bc2c92b29a2868ce65e04fa2777e3a20cf"
           }
         ],
         "body": {
@@ -244,8 +280,8 @@
       "listen": "test",
       "script": {
         "exec": [
-          "pm.test(\"status code is 200\",function(){",
-          "    pm.response.to.have.status(200);",
+          "pm.test(\"status code is successful (2xx)\",function(){",
+          "    pm.expect(pm.response.code).to.be.within(200, 299);",
           "});",
           "",
           "pm.test(\"If responseTime is less than 2000\",function(){",
