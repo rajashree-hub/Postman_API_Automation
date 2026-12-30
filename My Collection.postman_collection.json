@@ -63,23 +63,16 @@
     },
     {
       "name": "Update data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              ""
-            ]
-          }
-        }
-      ],
       "request": {
         "method": "PUT",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "free_user_1f1d0d9e6517d8bc2c92b29a2868ce65e04fa2777e3a20cf"
           }
         ],
         "body": {
@@ -109,23 +102,16 @@
     },
     {
       "name": "Partially update data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              ""
-            ]
-          }
-        }
-      ],
       "request": {
         "method": "PATCH",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "free_user_1f1d0d9e6517d8bc2c92b29a2868ce65e04fa2777e3a20cf"
           }
         ],
         "body": {
