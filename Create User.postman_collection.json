@@ -46,9 +46,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{url}}api/users/2",
+          "raw": "https://reqres.in/api/users/2",
           "host": [
-            "{{url}}api"
+            "https://reqres.in/api"
           ],
           "path": [
             "users",
@@ -78,9 +78,9 @@
           }
         },
         "url": {
-          "raw": "{{url}}api/users/2",
+          "raw": "https://reqres.in/api/users/2",
           "host": [
-            "{{url}}api"
+            "https://reqres.in/api"
           ],
           "path": [
             "users",
