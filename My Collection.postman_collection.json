@@ -37,8 +37,13 @@
           }
         ],
         "body": {
-          "mode": "urlencoded",
-          "urlencoded": []
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"morpheus\",\n  \"job\": \"leader\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": {
           "raw": "https://reqres.in/api/users",
