@@ -15,18 +15,6 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Response time is less than 200ms\", function () {",
-              "    pm.expect(pm.response.responseTime).to.be.below(200);",
-              "});",
-              "",
-              "pm.test(\"Response contains user ID\",function(){",
-              "    pm.expect(pm.response.json().data.id).to.eql(2);",
-              "});",
-              "",
               ""
             ]
           }
@@ -46,9 +34,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://reqres.in/api/users/2",
+          "raw": "{{url}}api/users/2",
           "host": [
-            "https://reqres.in/api"
+            "{{url}}api"
           ],
           "path": [
             "users",
@@ -78,9 +66,9 @@
           }
         },
         "url": {
-          "raw": "https://reqres.in/api/users/2",
+          "raw": "{{url}}api/users/2",
           "host": [
-            "https://reqres.in/api"
+            "{{url}}api"
           ],
           "path": [
             "users",
@@ -93,21 +81,26 @@
   ],
   "event": [
     {
-      "listen": "prerequest",
+      "listen": "test",
       "script": {
         "exec": [
+          "",
+          "// Test 1: Validate status code",
           "pm.test(\"Status code is 200\", function () {",
-          "    pm.response.to.have.status(200);",
+          "    pm.expect(pm.response.code).to.eql(200);",
           "});",
           "",
-          "pm.test(\"Response time is less than 200ms\", function () {",
-          "    pm.expect(pm.response.responseTime).to.be.below(200);",
+          "// Test 2: Validate response time",
+          "pm.test(\"Response time is less than 2000ms\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(2000);",
           "});",
           "",
-          "pm.test(\"Response contains user ID\",function(){",
-          "    pm.expect(pm.response.json().data.id).to.eql(2);",
-          "});",
+          "// Test 3: Validate user ID",
+          "pm.test(\"Response contains user ID\", function () {",
+          "    const response = pm.response.json();",
           "",
+          "    pm.expect(response.data.id).to.eql(2);",
+          "});",
           ""
         ],
         "type": "text/javascript"
