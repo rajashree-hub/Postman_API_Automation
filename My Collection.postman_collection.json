@@ -19,7 +19,7 @@
               "pm.test(\"Successful POST request\", function () {",
               "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
               "});",
-              "await new Promise(resolve => setTimeout(resolve, 2000));"
+              ""
             ]
           }
         }
@@ -69,7 +69,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "await new Promise(resolve => setTimeout(resolve, 2000));"
+              ""
             ]
           }
         }
@@ -115,7 +115,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "await new Promise(resolve => setTimeout(resolve, 2000));"
+              ""
             ]
           }
         }
@@ -199,7 +199,7 @@
               "pm.test(\"Status code is 200\", function () {",
               "    pm.response.to.have.status(200);",
               "});",
-              "await new Promise(resolve => setTimeout(resolve, 2000));"
+              ""
             ]
           }
         }
@@ -210,6 +210,10 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "free_user_1f1d0d9e6517d8bc2c92b29a2868ce65e04fa2777e3a20cf"
           }
         ],
         "body": {
