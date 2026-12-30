@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/rajashree-hub/Postman_API_Automation.git'
+            }
+        }
+
+        stage('Install Newman') {
+            steps {
+                bat 'npm install -g newman'
+            }
+        }
+
+        stage('Execute API Tests') {
+            steps {
+                bat 'newman run Postman_API_Automation.json'
+            }
+        }
+    }
+}
