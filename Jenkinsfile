@@ -17,7 +17,7 @@ pipeline {
 
         stage('Run API Tests') {
             steps {
-                bat 'npx --yes newman run "My Collection.postman_collection"'
+                bat 'npx --yes newman run "My Collection.postman_collection.json"'
             }
         }
     }
